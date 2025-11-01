@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 35 100% 98%;
+    --foreground: 280 30% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 280 30% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 280 30% 20%;
+
+    --primary: 280 60% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 100% 88%;
+    --secondary-foreground: 280 30% 20%;
+
+    --muted: 280 20% 96%;
+    --muted-foreground: 280 10% 50%;
+
+    --accent: 45 100% 75%;
+    --accent-foreground: 280 30% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 280 20% 90%;
+    --input: 280 20% 92%;
+    --ring: 280 60% 65%;
+
+    --radius: 1rem;
+    
+    --gradient-lavender-peach: linear-gradient(135deg, hsl(280 80% 75%) 0%, hsl(25 100% 70%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(280 60% 95%) 0%, hsl(0 0% 100%) 100%);
+    --shadow-glow: 0 8px 32px hsl(280 60% 65% / 0.15);
+    --shadow-card: 0 4px 20px hsl(280 30% 20% / 0.08);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 280 30% 8%;
+    --foreground: 280 10% 95%;
+
+    --card: 280 25% 12%;
+    --card-foreground: 280 10% 95%;
+
+    --popover: 280 25% 12%;
+    --popover-foreground: 280 10% 95%;
+
+    --primary: 280 60% 70%;
+    --primary-foreground: 280 30% 8%;
+
+    --secondary: 280 20% 18%;
+    --secondary-foreground: 280 10% 95%;
+
+    --muted: 280 20% 18%;
+    --muted-foreground: 280 10% 65%;
+
+    --accent: 45 95% 65%;
+    --accent-foreground: 280 30% 8%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 280 10% 95%;
+
+    --border: 280 20% 20%;
+    --input: 280 20% 20%;
+    --ring: 280 60% 70%;
+    
+    --gradient-lavender-peach: linear-gradient(135deg, hsl(280 70% 65%) 0%, hsl(25 95% 60%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(280 25% 15%) 0%, hsl(280 30% 8%) 100%);
+    --shadow-glow: 0 8px 32px hsl(280 60% 70% / 0.25);
+    --shadow-card: 0 4px 20px hsl(0 0% 0% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-lavender-peach {
+    background: var(--gradient-lavender-peach);
+  }
+  
+  .gradient-soft {
+    background: var(--gradient-soft);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .glow-hover {
+    @apply transition-smooth hover:shadow-glow;
+  }
+}
